@@ -98,6 +98,19 @@ const SEED_TOPICS = [
   { topic: 'Salesforce vs HubSpot 2026: Enterprise CRM Showdown', category: 'CRM' },
 ];
 
+// Topics built around the affiliate tools (Nutshell and Notion; Pipedrive left out until it has a proper affiliate link). Chosen ~75% of the time.
+// 'key' is a distinctive phrase; a topic is skipped if an existing title already contains it.
+const AFFILIATE_TOPICS = [
+  { key: 'nutshell crm review', topic: 'Nutshell CRM Review 2026: Is It the Right CRM for a Small Sales Team?', category: 'CRM' },
+  { key: 'nutshell vs hubspot', topic: 'Nutshell vs HubSpot 2026: Which CRM Fits a Small Team Better?', category: 'CRM' },
+  { key: 'nutshell pricing', topic: 'Nutshell CRM Pricing 2026: What Each Plan Really Costs', category: 'CRM' },
+  { key: 'nutshell ai features', topic: 'Nutshell AI Features in 2026: What Is Included on Every Plan', category: 'CRM' },
+  { key: 'notion review', topic: 'Notion Review 2026: Agents, AI Credits and Whether It Is Worth Paying For', category: 'Productivity Guides' },
+  { key: 'notion ai agents', topic: 'Notion AI Agents in 2026: What They Can Actually Do for a Small Business', category: 'Productivity Guides' },
+  { key: 'notion for small business', topic: 'How to Run a Small Business in Notion in 2026: Templates and Setup', category: 'Productivity Guides' },
+  { key: 'notion vs obsidian', topic: 'Notion vs Obsidian 2026: Which Knowledge Base Should You Choose?', category: 'Productivity Guides' },
+];
+
 function log(msg) { console.log(`[QYREN] ${msg}`); }
 
 function slugify(s) {
@@ -379,16 +392,21 @@ async function main() {
     };
   } else {
     log('Selecting topic automatically...');
+    const affiliateAvailable = AFFILIATE_TOPICS.filter(a =>
+      !existingPosts.some(p => String(p.title || '').toLowerCase().includes(a.key))
+    );
+    const useAffiliate = affiliateAvailable.length > 0 && Math.random() < 0.75;
     const available = SEED_TOPICS.filter(s =>
       !existingPosts.some(p => p.title.toLowerCase().includes(s.topic.split(' ')[0].toLowerCase()))
     );
-    const pool = available.length > 0 ? available : SEED_TOPICS;
+    const pool = useAffiliate ? affiliateAvailable : (available.length > 0 ? available : SEED_TOPICS);
     const seedPick = pool[Math.floor(Math.random() * pool.length)];
 
     decision = await callClaudeJSON(
       `You are QYREN, content strategist for SaaS Pulse Media. The current year is 2026. Pick the best SaaS article topic. Return JSON only.`,
       `Select a SaaS article topic. Recently covered: ${recentTopics || 'none'}.
 Suggested: "${seedPick.topic}" (${seedPick.category})
+Use the suggested topic as written unless it clearly duplicates a recently covered one.
 
 Return JSON:
 {
