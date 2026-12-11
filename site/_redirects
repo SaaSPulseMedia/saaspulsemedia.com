@@ -4,7 +4,7 @@
 /about-us  /about.html  301
 
 # Broken /compare/* links found in article bodies -> closest real article
-/compare/nutshell-vs-pipedrive     /articles/nutshell-vs-hubspot-crm-comparison-2026  301
+/compare/nutshell-vs-pipedrive     /comparisons.html  301
 /compare/hubspot-vs-salesforce     /articles/salesforce-vs-hubspot-2026-the-definitive-enterprise-crm-sho-ayn6  301
 /compare/monday-vs-asana           /articles/clickup-vs-monday-vs-asana-project-management-comparison-2026  301
 /compare/jasper-vs-copy-ai         /articles/frase-vs-jasper-vs-copy-ai-comparison-2026  301
