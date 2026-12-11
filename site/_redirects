@@ -1,0 +1,24 @@
+# Netlify redirects. Rules only apply when no real file exists at the path.
+
+# About
+/about-us  /about.html  301
+
+# Broken /compare/* links found in article bodies -> closest real article
+/compare/nutshell-vs-pipedrive     /articles/nutshell-vs-hubspot-crm-comparison-2026  301
+/compare/hubspot-vs-salesforce     /articles/salesforce-vs-hubspot-2026-the-definitive-enterprise-crm-sho-ayn6  301
+/compare/monday-vs-asana           /articles/clickup-vs-monday-vs-asana-project-management-comparison-2026  301
+/compare/jasper-vs-copy-ai         /articles/frase-vs-jasper-vs-copy-ai-comparison-2026  301
+/compare/jasper-vs-copyai          /articles/frase-vs-jasper-vs-copy-ai-comparison-2026  301
+/compare/ahrefs-vs-semrush         /articles/semrush-vs-ahrefs-2026-the-definitive-seo-tool-comparison-fo-e0an  301
+/compare/pipedrive-vs-hubspot      /articles/pipedrive-vs-hubspot-crm-comparison-2026  301
+/compare/*                         /comparisons.html  301
+
+# /blog/<slug> -> /articles/<slug>
+/blog/*  /articles/:splat  301
+
+# "null" URLs
+/articles/null  /blog.html  301
+/null           /blog.html  301
+
+# Truncated Notion vs ClickUp URLs (real files are served first)
+/articles/notion-vs-clickup-2026*  /articles/notion-vs-clickup-2026-which-productivity-tool-wins-for-saas-w0ny  301
