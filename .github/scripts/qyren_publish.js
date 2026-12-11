@@ -135,6 +135,7 @@ async function callClaude(system, user, maxTokens = 1400) {
     },
   }, {
     model: 'claude-sonnet-5-5',
+    thinking: { type: 'between_tools' },
     max_tokens: maxTokens,
     system,
     messages: [{ role: 'user', content: user }],
