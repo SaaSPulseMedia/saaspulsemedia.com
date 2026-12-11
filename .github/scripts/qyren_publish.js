@@ -140,7 +140,9 @@ async function callClaude(system, user, maxTokens = 1400) {
     messages: [{ role: 'user', content: user }],
   });
   if (res.status !== 200) throw new Error(`Claude API error ${res.status}: ${JSON.stringify(res.body)}`);
-  return res.body.content[0].text;
+  const block = (res.body.content || []).find(b => b && b.type === 'text' && typeof b.text === 'string');
+  if (!block) throw new Error('Claude API returned no text block: ' + JSON.stringify(res.body).substring(0, 500));
+  return block.text;
 }
 
 async function callClaudeJSON(system, user, maxTokens = 1200) {
