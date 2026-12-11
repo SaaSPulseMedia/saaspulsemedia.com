@@ -508,7 +508,8 @@ If this article's main subject is Notion AI or Nutshell CRM (e.g. a dedicated re
 
   // Save social posts
   log('Generating social posts...');
-  const social = await callClaudeJSON(
+  let social = {};
+  try { social = await callClaudeJSON(
     `Social media strategist for SaaS Pulse Media. Return JSON only.`,
     `Generate social posts:
 Title: ${article.title}
@@ -520,7 +521,7 @@ Return JSON:
   "twitter_thread": ["tweet 1 hook", "tweet 2 key point", "tweet 3 CTA with URL"],
   "twitter_single": "Single tweet with URL (max 280 chars)",
   "linkedin_post": "LinkedIn post 150-200 words ending with URL"
-}`, 800);
+}`, 2500); } catch (e) { log('Social posts failed (non-fatal): ' + e.message); }
 
   const socialDir = path.join(process.cwd(), 'site/data/social');
   if (!fs.existsSync(socialDir)) fs.mkdirSync(socialDir, { recursive: true });
