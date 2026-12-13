@@ -14,7 +14,7 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,6 +47,21 @@ jobs:
             git push
           fi
           
+      - name: Wait until the new article is live
+        run: |
+          f=$(ls -t site/data/social/*.json 2>/dev/null | head -1)
+          if [ -z "$f" ]; then echo "No social file, skipping wait"; exit 0; fi
+          url=$(node -e "console.log(JSON.parse(require('fs').readFileSync('$f','utf8')).article_url||'')")
+          if [ -z "$url" ]; then echo "No article_url, skipping wait"; exit 0; fi
+          echo "Waiting for $url"
+          for i in $(seq 1 32); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$url" || echo 000)
+            echo "Attempt $i: HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 15
+          done
+          echo "Article not live after 8 minutes, continuing anyway"
+
       - name: Post to social media
         env:
           TWITTER_API_KEY: ${{ secrets.TWITTER_API_KEY }}
