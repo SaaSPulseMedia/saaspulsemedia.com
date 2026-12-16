@@ -166,8 +166,13 @@ async function main() {
     results.twitter = 'failed: ' + err.message;
   }
 
-  // LinkedIn
-  try {
+  // LinkedIn: automatic posting is OFF by default (the API token expires every ~60 days).
+  // The LinkedIn text is kept in site/data/social/*.json and is posted from the weekly
+  // content batch after the owner's approval. Set LINKEDIN_AUTOPOST=true to re-enable.
+  if (process.env.LINKEDIN_AUTOPOST !== 'true') {
+    console.log('ℹ️ LinkedIn auto-post is off; draft saved in the social JSON for the weekly batch.');
+    results.linkedin = 'skipped (drafted)';
+  } else try {
     if (!linkedinText) throw new Error('No linkedin_post found in social JSON');
     await postToLinkedIn(linkedinText, url);
     results.linkedin = 'success';
