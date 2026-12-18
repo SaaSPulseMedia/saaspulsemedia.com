@@ -843,3 +843,13 @@ nav a:hover, nav a.active { color: var(--ink); }
   .hero-stats { gap: 20px; }
   .footer-top { grid-template-columns: 1fr; }
 }
+
+/* Light article header (replaces the dark banner) */
+.post-header { background: linear-gradient(135deg,#eef4ff 0%,#fff6e8 100%); color: var(--ink); }
+.post-header::before { background: radial-gradient(ellipse 40% 100% at 95% 50%, rgba(0,87,255,.10), transparent); }
+.post-header .post-title { color: var(--ink); }
+.post-header .post-subtitle { color: #4a5160; }
+.post-header .post-byline { color: #6b7078; }
+.post-header .post-header-inner > div:first-child,
+.post-header .post-header-inner > div:first-child a { color: #6b7078 !important; }
+.post-header .post-cat { background: rgba(0,87,255,.10); }
