@@ -81,21 +81,21 @@ function pickCategoryImage(category, seed) {
 }
 
 const SEED_TOPICS = [
-  { topic: 'Best AI Tools for Small Business in 2026', category: 'AI Tools for Business' },
-  { topic: 'HubSpot vs Pipedrive 2026: Which CRM Wins for SMBs?', category: 'CRM' },
-  { topic: 'Top Email Marketing Platforms 2026: Ranked by Deliverability', category: 'Email Marketing' },
-  { topic: 'Semrush vs Ahrefs 2026: The Definitive SEO Tool Comparison', category: 'SEO Tools' },
-  { topic: 'Best Project Management Software for Remote Teams 2026', category: 'Project Management' },
-  { topic: 'AI Writing Tools That Actually Save Time in 2026', category: 'AI Writing' },
-  { topic: 'How to Build a Content Strategy Using Free SEO Tools in 2026', category: 'SEO Strategies' },
-  { topic: 'Notion vs ClickUp 2026: Which Productivity Tool Wins?', category: 'Productivity Guides' },
-  { topic: 'Email Automation Workflows That Drive Revenue in 2026', category: 'Email Marketing' },
-  { topic: 'The Best CRM for Startups in 2026: A No-Fluff Guide', category: 'CRM' },
-  { topic: 'Google Search Console vs Ahrefs: Which Do You Actually Need in 2026?', category: 'SEO Tools' },
-  { topic: 'Zapier vs Make in 2026: Automation Platform Comparison', category: 'AI Tools for Business' },
-  { topic: 'Best Social Media Management Tools for 2026', category: 'Digital Marketing Tips' },
-  { topic: 'ActiveCampaign vs Mailchimp 2026: Full Comparison', category: 'Email Marketing' },
-  { topic: 'Salesforce vs HubSpot 2026: Enterprise CRM Showdown', category: 'CRM' },
+  { topic: 'Best AI Tools for Small Business in 2027', category: 'AI Tools for Business' },
+  { topic: 'HubSpot vs Pipedrive 2027: Which CRM Wins for SMBs?', category: 'CRM' },
+  { topic: 'Top Email Marketing Platforms 2027: Ranked by Deliverability', category: 'Email Marketing' },
+  { topic: 'Semrush vs Ahrefs 2027: The Definitive SEO Tool Comparison', category: 'SEO Tools' },
+  { topic: 'Best Project Management Software for Remote Teams 2027', category: 'Project Management' },
+  { topic: 'AI Writing Tools That Actually Save Time in 2027', category: 'AI Writing' },
+  { topic: 'How to Build a Content Strategy Using Free SEO Tools in 2027', category: 'SEO Strategies' },
+  { topic: 'Notion vs ClickUp 2027: Which Productivity Tool Wins?', category: 'Productivity Guides' },
+  { topic: 'Email Automation Workflows That Drive Revenue in 2027', category: 'Email Marketing' },
+  { topic: 'The Best CRM for Startups in 2027: A No-Fluff Guide', category: 'CRM' },
+  { topic: 'Google Search Console vs Ahrefs: Which Do You Actually Need in 2027?', category: 'SEO Tools' },
+  { topic: 'Zapier vs Make in 2027: Automation Platform Comparison', category: 'AI Tools for Business' },
+  { topic: 'Best Social Media Management Tools for 2027', category: 'Digital Marketing Tips' },
+  { topic: 'ActiveCampaign vs Mailchimp 2027: Full Comparison', category: 'Email Marketing' },
+  { topic: 'Salesforce vs HubSpot 2027: Enterprise CRM Showdown', category: 'CRM' },
 ];
 
 // Topics built around the affiliate tools (Nutshell and Notion; Pipedrive left out until it has a proper affiliate link). Chosen ~75% of the time.
@@ -103,14 +103,14 @@ const SEED_TOPICS = [
 const AFFILIATE_TOPICS = [
   { key: 'blotato pricing', topic: 'Blotato Pricing Explained: Solo, Team and Agency Plans Compared', category: 'SaaS Tool Reviews' },
   { key: 'blotato claude', topic: 'Blotato with Claude and ChatGPT: How AI Assistants Can Post to Your Social Accounts', category: 'SaaS Tool Reviews' },
-  { key: 'nutshell crm review', topic: 'Nutshell CRM Review 2026: Is It the Right CRM for a Small Sales Team?', category: 'CRM' },
-  { key: 'nutshell vs hubspot', topic: 'Nutshell vs HubSpot 2026: Which CRM Fits a Small Team Better?', category: 'CRM' },
-  { key: 'nutshell pricing', topic: 'Nutshell CRM Pricing 2026: What Each Plan Really Costs', category: 'CRM' },
-  { key: 'nutshell ai features', topic: 'Nutshell AI Features in 2026: What Is Included on Every Plan', category: 'CRM' },
-  { key: 'notion review', topic: 'Notion Review 2026: Agents, AI Credits and Whether It Is Worth Paying For', category: 'Productivity Guides' },
-  { key: 'notion ai agents', topic: 'Notion AI Agents in 2026: What They Can Actually Do for a Small Business', category: 'Productivity Guides' },
-  { key: 'notion for small business', topic: 'How to Run a Small Business in Notion in 2026: Templates and Setup', category: 'Productivity Guides' },
-  { key: 'notion vs obsidian', topic: 'Notion vs Obsidian 2026: Which Knowledge Base Should You Choose?', category: 'Productivity Guides' },
+  { key: 'nutshell crm review', topic: 'Nutshell CRM Review 2027: Is It the Right CRM for a Small Sales Team?', category: 'CRM' },
+  { key: 'nutshell vs hubspot', topic: 'Nutshell vs HubSpot 2027: Which CRM Fits a Small Team Better?', category: 'CRM' },
+  { key: 'nutshell pricing', topic: 'Nutshell CRM Pricing 2027: What Each Plan Really Costs', category: 'CRM' },
+  { key: 'nutshell ai features', topic: 'Nutshell AI Features in 2027: What Is Included on Every Plan', category: 'CRM' },
+  { key: 'notion review', topic: 'Notion Review 2027: Agents, AI Credits and Whether It Is Worth Paying For', category: 'Productivity Guides' },
+  { key: 'notion ai agents', topic: 'Notion AI Agents in 2027: What They Can Actually Do for a Small Business', category: 'Productivity Guides' },
+  { key: 'notion for small business', topic: 'How to Run a Small Business in Notion in 2027: Templates and Setup', category: 'Productivity Guides' },
+  { key: 'notion vs obsidian', topic: 'Notion vs Obsidian 2027: Which Knowledge Base Should You Choose?', category: 'Productivity Guides' },
 ];
 
 
@@ -409,7 +409,7 @@ async function main() {
     const seedPick = pool[Math.floor(Math.random() * pool.length)];
 
     decision = await callClaudeJSON(
-      `You are QYREN, content strategist for SaaS Pulse Media. The current year is 2026. Pick the best SaaS article topic. Return JSON only.`,
+      `You are QYREN, content strategist for SaaS Pulse Media. The current year is 2027. Pick the best SaaS article topic. Return JSON only.`,
       `Select a SaaS article topic. Recently covered: ${recentTopics || 'none'}.
 Suggested: "${seedPick.topic}" (${seedPick.category})
 Use the suggested topic as written unless it clearly duplicates a recently covered one.
@@ -428,7 +428,7 @@ Return JSON:
   // Write metadata
   log('Generating metadata...');
   const meta = await callClaudeJSON(
-    `You are QYREN writing for SaaS Pulse Media. The current year is 2026 — always reference 2026, never 2025. Return JSON only.`,
+    `You are QYREN writing for SaaS Pulse Media. The current year is 2027 — always reference 2027, never 2026 or 2025. Return JSON only.`,
     `Generate SEO metadata:
 Topic: ${decision.topic}
 Category: ${decision.category}
@@ -436,7 +436,7 @@ Keywords: ${(decision.target_keywords || []).join(', ')}
 
 Return JSON:
 {
-  "title": "SEO title with keyword (include 2026 where relevant)",
+  "title": "SEO title with keyword (include 2027 where relevant)",
   "subtitle": "1-sentence subtitle",
   "meta_description": "150-160 char meta description",
   "seo_title": "55 char title tag",
@@ -449,7 +449,7 @@ Return JSON:
   // Write body
  log('Writing article body...');
   const body = await callClaude(
-    `${/blotato/i.test(String(decision.topic)) ? BLOTATO_FACTS + '\n\n' : ''}You are QYREN writing for SaaS Pulse Media. Write expert, practical, SEO-optimised content in ${STYLE} style. The current year is 2026 — always reference 2026, never 2025. Return ONLY the article body text, no JSON, no preamble, no title at the top.
+    `${/blotato/i.test(String(decision.topic)) ? BLOTATO_FACTS + '\n\n' : ''}You are QYREN writing for SaaS Pulse Media. Write expert, practical, SEO-optimised content in ${STYLE} style. The current year is 2027 — always reference 2027, never 2026 or 2025. Return ONLY the article body text, no JSON, no preamble, no title at the top.
 
 IMPORTANT — affiliate linking rules:
 
