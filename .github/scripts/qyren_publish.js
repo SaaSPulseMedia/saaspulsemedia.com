@@ -101,6 +101,8 @@ const SEED_TOPICS = [
 // Topics built around the affiliate tools (Nutshell and Notion; Pipedrive left out until it has a proper affiliate link). Chosen ~75% of the time.
 // 'key' is a distinctive phrase; a topic is skipped if an existing title already contains it.
 const AFFILIATE_TOPICS = [
+  { key: 'blotato pricing', topic: 'Blotato Pricing Explained: Solo, Team and Agency Plans Compared', category: 'SaaS Tool Reviews' },
+  { key: 'blotato claude', topic: 'Blotato with Claude and ChatGPT: How AI Assistants Can Post to Your Social Accounts', category: 'SaaS Tool Reviews' },
   { key: 'nutshell crm review', topic: 'Nutshell CRM Review 2026: Is It the Right CRM for a Small Sales Team?', category: 'CRM' },
   { key: 'nutshell vs hubspot', topic: 'Nutshell vs HubSpot 2026: Which CRM Fits a Small Team Better?', category: 'CRM' },
   { key: 'nutshell pricing', topic: 'Nutshell CRM Pricing 2026: What Each Plan Really Costs', category: 'CRM' },
@@ -110,6 +112,13 @@ const AFFILIATE_TOPICS = [
   { key: 'notion for small business', topic: 'How to Run a Small Business in Notion in 2026: Templates and Setup', category: 'Productivity Guides' },
   { key: 'notion vs obsidian', topic: 'Notion vs Obsidian 2026: Which Knowledge Base Should You Choose?', category: 'Productivity Guides' },
 ];
+
+
+const BLOTATO_FACTS = `VERIFIED FACTS ABOUT BLOTATO (checked 18 Dec 2026 on blotato.com; use ONLY these for prices, limits and features; never invent others, and say plans are billed monthly):
+- Plans (monthly billing): Solo $29/month (5 social accounts, $5 per extra account, 1,250 AI credits); Team $97/month (50 accounts, 7,500 AI credits); Agency $197/month (100 accounts, 15,000 AI credits).
+- 7-day free trial on every plan; a card is required; trial is capped at 5 accounts, 5 published posts and 5 scheduled posts and excludes the API and MCP server. Cancel or downgrade anytime; refund by email within 14 days.
+- What it does: publishes to 11+ platforms (X, LinkedIn, Facebook, Instagram, TikTok, YouTube, Threads, Bluesky, Pinterest, Slack, Discord); AI post drafting from templates; repurposes a YouTube link, article, PDF, audio or text into posts; makes infographics, carousels, image slideshows, quote cards and AI-avatar videos; scheduling with calendar view and recurring slots; replies to comments and DMs; analytics ranking top posts; hosted MCP server so Claude, ChatGPT, Cursor and Codex can write, schedule and publish; REST API/SDK; n8n and Make nodes.
+- Do NOT claim hands-on testing, hours saved, view counts, discounts or income figures. Do NOT mention customer-support quality. Do not mention a Blotato logo. Positive, inviting tone; structure: what it does, how it works, who it suits, then pricing, then verdict.`;
 
 function log(msg) { console.log(`[QYREN] ${msg}`); }
 
@@ -185,7 +194,7 @@ function renderMarkdown(md) {
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/`(.+?)`/g, '<code style="font-family:monospace;background:#f0ede6;padding:2px 5px;border-radius:3px;font-size:.88em">$1</code>')
-    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    .replace(/\[(.+?)\]\((.+?)\)/g, (m, t, u) => '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + t + '</a>' + (u.includes('/go/blotato') ? ' <span style="color:#6b7078;font-size:.85em">affiliate link</span>' : ''));
   const hid = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   for (const raw of lines) {
@@ -440,13 +449,15 @@ Return JSON:
   // Write body
  log('Writing article body...');
   const body = await callClaude(
-    `You are QYREN writing for SaaS Pulse Media. Write expert, practical, SEO-optimised content in ${STYLE} style. The current year is 2026 — always reference 2026, never 2025. Return ONLY the article body text, no JSON, no preamble, no title at the top.
+    `${/blotato/i.test(String(decision.topic)) ? BLOTATO_FACTS + '\n\n' : ''}You are QYREN writing for SaaS Pulse Media. Write expert, practical, SEO-optimised content in ${STYLE} style. The current year is 2026 — always reference 2026, never 2025. Return ONLY the article body text, no JSON, no preamble, no title at the top.
 
 IMPORTANT — affiliate linking rules:
 
 GENERAL MENTIONS (tool comes up as one of several options in a roundup/list article):
 - If you mention "Notion AI" or "Notion" anywhere, hyperlink the FIRST mention only: [Notion AI](https://saaspulsemedia.com/go/notion)
 - If you mention "Nutshell" or "Nutshell CRM" anywhere, hyperlink the FIRST mention only: [Nutshell CRM](https://saaspulsemedia.com/go/nutshell)
+- If you mention "Blotato" anywhere, hyperlink the FIRST mention only: [Blotato](https://saaspulsemedia.com/go/blotato)
+- In an article whose main subject is Blotato, link it in the introduction, once in the pricing section, and in the final verdict, using varied anchors such as [Blotato](https://saaspulsemedia.com/go/blotato) and [start the 7-day Blotato trial](https://saaspulsemedia.com/go/blotato). Do not add any disclosure wording yourself; the page adds it.
 - If you mention "Pipedrive" anywhere, hyperlink the FIRST mention only: [Pipedrive](https://saaspulsemedia.com/go/pipedrive)
 - Leave every other mention as plain text.
 
@@ -469,7 +480,7 @@ Keywords: ${(decision.target_keywords || []).join(', ')}
 
 Use ## for H2 headings, ### for H3. Include lists. Name real tools with real pricing. End with a clear verdict.
 
-If this article's main subject is Notion AI or Nutshell CRM (e.g. a dedicated review, a head-to-head comparison, or a "best CRM/productivity tools" roundup naming them as the top pick), follow the DEDICATED ARTICLES linking rules above. Otherwise, if they come up only as one of several tools mentioned in passing, follow the GENERAL MENTIONS rules.`,
+If this article's main subject is Notion AI, Nutshell CRM or Blotato (e.g. a dedicated review, a head-to-head comparison, or a "best CRM/productivity tools" roundup naming them as the top pick), follow the DEDICATED ARTICLES linking rules above. Otherwise, if they come up only as one of several tools mentioned in passing, follow the GENERAL MENTIONS rules.`,
     2800);
   log(`Body: ${body.split(/\s+/).length} words`);
 
